@@ -20,3 +20,6 @@ node bin/envshield.js check .env .env.example
 node bin/envshield.js scan .
 
 
+
+## Commercial Release & Pre-Built Bundle
+Get the packaged release bundle on Whop: https://whop.com

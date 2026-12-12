@@ -7,12 +7,13 @@ const [, , cmd, target = '.'] = process.argv;
 
 function printHelp() {
   console.log(`
-EnvShield v1.0.0 - Zero-Dependency .env & Secret Auditor
+EnvShield v1.1.0 - Zero-Dependency .env & Secret Auditor
 
 Usage:
   envshield template [envFile]       Generate a safe .env.example from .env
   envshield check [envFile] [exFile] Verify all required keys exist and are non-empty
   envshield scan [directory]         Scan source files for hardcoded API keys/secrets
+  envshield hook [repoDir]           Install a Git pre-commit hook to block secret leaks
 `);
 }
 
@@ -39,6 +40,16 @@ try {
       process.exit(1);
     }
     console.log('No hardcoded secrets detected.');
+  } else if (cmd === 'hook') {
+    const repoDir = path.resolve(target);
+    const hooksDir = path.join(repoDir, '.git', 'hooks');
+    if (!fs.existsSync(hooksDir)) {
+      throw new Error(`No .git/hooks directory found at ${repoDir}`);
+    }
+    const hookPath = path.join(hooksDir, 'pre-commit');
+    const script = `#!/bin/sh\nnode "${path.resolve(__filename)}" scan .\n`;
+    fs.writeFileSync(hookPath, script, { mode: 0o755 });
+    console.log(`Installed pre-commit secret scanner at ${hookPath}`);
   } else {
     printHelp();
   }

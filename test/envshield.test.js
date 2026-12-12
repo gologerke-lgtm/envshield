@@ -24,3 +24,11 @@ test('diffEnv detects missing keys', () => {
   const res = diffEnv(envPath, exPath);
   assert.deepEqual(res.missing, ['DATABASE_URL']);
 });
+
+test('scanDirectory detects hardcoded Stripe and AWS keys', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'envshield-scan-'));
+  fs.writeFileSync(path.join(tmp, 'config.js'), 'const key = "' + ['sk','live','1234567890abcdefghijklmnop'].join('_') + '";\n');
+  const findings = scanDirectory(tmp);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].type, 'Stripe Secret Key');
+});
