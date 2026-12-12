@@ -1,0 +1,16 @@
+{
+  "name": "envshield",
+  "version": "1.0.0",
+  "description": "Zero-dependency .env auditor, template generator, and secret leak scanner",
+  "main": "index.js",
+  "bin": {
+    "envshield": "./bin/envshield.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/envshield.js scan ."
+  },
+  "keywords": ["cli", "dotenv", "security", "secrets", "zero-dependency"],
+  "author": "gologerke-lgtm",
+  "license": "MIT"
+}
